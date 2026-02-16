@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>新年快乐</title>
+  <style>
+    :root{
+      --bg1:#12000a;
+      --bg2:#2a0016;
+      --gold:#f8d66d;
+      --gold2:#ffefb0;
+      --red:#c6002b;
+      --red2:#ff2a5c;
+      --ink:#fff8e8;
+      --shadow:rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",Arial,sans-serif;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 800px at 50% -10%, rgba(255,42,92,.22), transparent 60%),
+        radial-gradient(900px 600px at 20% 20%, rgba(248,214,109,.18), transparent 55%),
+        linear-gradient(160deg,var(--bg1),var(--bg2));
+      overflow:hidden;
+    }
+    .safe{
+      min-height:100%;
+      padding:16px 16px calc(20px + env(safe-area-inset-bottom));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .card{
+      width:min(420px, 94vw);
+      border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(248,214,109,.22);
+      box-shadow:0 18px 60px var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .card:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(600px 220px at 50% 0%, rgba(248,214,109,.18), transparent 60%);
+      pointer-events:none;
+    }
+    header{
+      padding:18px 18px 10px 18px;
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(198,0,43,.22);
+      border:1px solid rgba(255,239,176,.22);
+      font-size:13px;
+      letter-spacing:.5px;
+    }
+    .badge .dot{
+      width:8px;height:8px;border-radius:50%;
+      background:linear-gradient(180deg,var(--gold2),var(--gold));
+      box-shadow:0 0 14px rgba(248,214,109,.55);
+    }
+    .title{
+      padding:0 18px 2px 18px;
+      font-size:30px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-shadow:0 10px 22px rgba(0,0,0,.35);
+    }
+    .subtitle{
+      padding:0 18px 12px 18px;
+      opacity:.92;
+      line-height:1.55;
+      font-size:14px;
+    }
+    .art{
+      margin:0 14px 6px 14px;
+      border-radius:18px;
+      background:
+        radial-gradient(520px 180px at 50% 0%, rgba(255,239,176,.12), transparent 65%),
+        linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(248,214,109,.18);
+      overflow:hidden;
+      position:relative;
+    }
+    .art-inner{
+      padding:18px 14px 10px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .wish{
+      padding:10px 18px 16px 18px;
+      display:grid;
+      gap:10px;
+    }
+    .line{
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(0,0,0,.18);
+      border:1px solid rgba(255,239,176,.12);
+      font-size:15px;
+      line-height:1.55;
+    }
+    .line strong{color:var(--gold2)}
+    .actions{
+      display:flex;
+      gap:10px;
+      padding:0 18px 18px 18px;
+      flex-wrap:wrap;
+    }
+    button{
+      appearance:none;
+      border:0;
+      border-radius:14px;
+      padding:12px 14px;
+      font-size:14px;
+      color:var(--ink);
+      background:linear-gradient(180deg, rgba(255,42,92,.95), rgba(198,0,43,.92));
+      box-shadow:0 10px 24px rgba(198,0,43,.28);
+      border:1px solid rgba(255,239,176,.20);
+      cursor:pointer;
+      flex:1;
+      min-width:140px;
+    }
+    button.secondary{
+      background:linear-gradient(180deg, rgba(248,214,109,.95), rgba(210,155,36,.92));
+      color:#2b0016;
+      box-shadow:0 10px 24px rgba(248,214,109,.18);
+    }
+    footer{
+      padding:0 18px 18px 18px;
+      opacity:.78;
+      font-size:12px;
+      line-height:1.5;
+    }
+    .spark{
+      position:absolute;
+      inset:0;
+      pointer-events:none;
+      opacity:.85;
+      mix-blend-mode:screen;
+    }
+    .spark i{
+      position:absolute;
+      width:2px;height:2px;
+      border-radius:50%;
+      background:rgba(255,239,176,.95);
+      box-shadow:0 0 10px rgba(248,214,109,.6);
+      animation: floatUp linear infinite;
+      opacity:.9;
+    }
+    @keyframes floatUp{
+      from{ transform:translateY(20px); opacity:0 }
+      10%{opacity:.95}
+      to{ transform:translateY(-140px); opacity:0 }
+    }
+    .confetti{
+      position:absolute; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+    }
+    .confetti span{
+      position:absolute;
+      width:8px;height:14px;
+      border-radius:3px;
+      background:rgba(255,42,92,.92);
+      filter: drop-shadow(0 6px 10px rgba(0,0,0,.25));
+      animation: fall 2.6s linear forwards;
+    }
+    @keyframes fall{
+      from{ transform:translate3d(var(--x), -40px, 0) rotate(0deg); opacity:0 }
+      10%{opacity:1}
+      to{ transform:translate3d(calc(var(--x) + 20px), calc(100vh + 80px), 0) rotate(520deg); opacity:0.1 }
+    }
+    .hint{
+      position:fixed;
+      left:50%;
+      bottom:14px;
+      transform:translateX(-50%);
+      padding:8px 12px;
+      border-radius:999px;
+      background:rgba(0,0,0,.35);
+      border:1px solid rgba(255,239,176,.18);
+      font-size:12px;
+      opacity:0;
+      transition:.25s;
+      pointer-events:none;
+    }
+    .hint.show{opacity:1}
+    .copybox{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background:rgba(0,0,0,.55);
+      padding:18px;
+    }
+    .copybox .panel{
+      width:min(520px, 96vw);
+      border-radius:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+      border:1px solid rgba(248,214,109,.22);
+      box-shadow:0 18px 60px rgba(0,0,0,.45);
+      padding:14px;
+    }
+    .copybox textarea{
+      width:100%;
+      height:120px;
+      border-radius:12px;
+      border:1px solid rgba(255,239,176,.22);
+      background:rgba(0,0,0,.25);
+      color:var(--ink);
+      padding:10px;
+      font-size:13px;
+      line-height:1.45;
+      resize:none;
+    }
+    .copybox .row{display:flex; gap:10px; margin-top:10px}
+    .copybox .row button{min-width:0}
+    svg{max-width:100%; height:auto; display:block}
+  </style>
+</head>
+<body>
+  <div class="safe">
+    <main class="card" role="main" aria-label="拜年贺卡">
+      <div class="spark" aria-hidden="true" id="spark"></div>
+      <header>
+        <div class="badge"><span class="dot"></span><span>微信H5拜年页</span></div>
+      </header>
+      <div class="title">祝您新年快乐</div>
+      <div class="subtitle">愿新的一年，福气常伴，顺遂安康，事业与生活都一路开挂 ✨</div>
+      <section class="art" aria-label="马年吉祥图">
+        <div class="art-inner">
+          <!-- 马年元素：金线剪纸风SVG（无需外部图片，微信可直接打开） -->
+          <svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="马年吉祥剪纸图">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ffefb0"/>
+                <stop offset="1" stop-color="#f8d66d"/>
+              </linearGradient>
+              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="3" result="b"/>
+                <feMerge>
+                  <feMergeNode in="b"/>
+                  <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+              </filter>
+            </defs>
+            <rect x="20" y="20" width="680" height="380" rx="26" fill="rgba(0,0,0,.15)" stroke="rgba(255,239,176,.25)" />
+            <path d="M90 120 C160 60, 270 60, 340 120 C410 180, 520 180, 590 120"
+                  fill="none" stroke="rgba(255,239,176,.18)" stroke-width="10" stroke-linecap="round"/>
+            <g filter="url(#glow)" stroke="url(#g)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+              <!-- 简化剪纸马轮廓 -->
+              <path d="M214 265
+                       C198 238, 205 208, 228 192
+                       C246 180, 272 182, 290 198
+                       C306 213, 310 235, 300 255
+                       C320 258, 338 269, 350 288
+                       C365 312, 360 340, 336 356
+                       C310 374, 274 368, 256 340
+                       C246 324, 241 305, 244 287
+                       C234 287, 224 281, 214 265Z"/>
+              <!-- 马鬃 -->
+              <path d="M260 188 C250 165, 262 150, 286 140"/>
+              <path d="M278 186 C270 160, 286 144, 312 134"/>
+              <path d="M296 192 C294 162, 314 150, 342 146"/>
+              <!-- 马尾 -->
+              <path d="M336 258 C374 256, 400 278, 410 310"/>
+              <path d="M350 266 C388 272, 406 298, 404 336"/>
+              <!-- 腿（象征奔腾） -->
+              <path d="M260 350 C254 378, 240 392, 216 400"/>
+              <path d="M292 356 C292 382, 306 398, 330 404"/>
+              <!-- 祥云与如意 -->
+              <path d="M470 250 C500 222, 544 224, 568 254 C592 284, 578 330, 538 336 C500 342, 470 316, 476 286"/>
+              <path d="M486 292 C506 270, 540 270, 554 294"/>
+            </g>
+            <g fill="rgba(255,239,176,.9)">
+              <text x="360" y="92" text-anchor="middle" font-size="40" font-weight="800" font-family="PingFang SC, Microsoft YaHei, Arial">马到成功</text>
+              <text x="360" y="386" text-anchor="middle" font-size="18" font-weight="600" opacity=".9" font-family="PingFang SC, Microsoft YaHei, Arial">福运相随 · 万事顺遂</text>
+            </g>
+          </svg>
+        </div>
+        <div class="confetti" id="confetti" aria-hidden="true"></div>
+      </section>
+      <section class="wish" aria-label="吉祥话">
+        <div class="line">🎉 <strong>新年快乐</strong>：岁岁常欢愉，年年皆胜意</div>
+        <div class="line">🧧 <strong>吉星高照</strong>：福到财到好运到，顺风顺水顺心意</div>
+        <div class="line">🐴 <strong>马到成功</strong>：旗开得胜，所愿皆成，步步生花</div>
+      </section>
+      <div class="actions">
+        <button id="boom">撒个喜庆彩带</button>
+        <button class="secondary" id="copy">复制祝福语</button>
+      </div>
+      <footer>
+        说明：这是单文件H5，不依赖外部资源；微信内可直接打开。若你要加姓名/落款/头像/音乐/二维码，也能继续扩展。
+      </footer>
+    </main>
+  </div>
+  <div class="hint" id="hint">已复制</div>
+  <div class="copybox" id="copybox" role="dialog" aria-modal="true" aria-label="复制祝福语">
+    <div class="panel">
+      <div style="font-weight:700;margin-bottom:8px">祝福语（可直接粘贴微信）</div>
+      <textarea id="text">祝您新年快乐！
+愿您：平安喜乐、万事顺遂、财运常在、福气满满～
+马到成功，旗开得胜，新的一年一路开挂✨</textarea>
+      <div class="row">
+        <button id="copy2">一键复制</button>
+        <button class="secondary" id="close">关闭</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    // 金色星点背景
+    (function(){
+      const box = document.getElementById('spark');
+      const n = 28;
+      for(let i=0;i<n;i++){
+        const s = document.createElement('i');
+        const left = Math.random()*100;
+        const top = 60 + Math.random()*40;
+        const dur = 1.8 + Math.random()*2.6;
+        const delay = Math.random()*2.4;
+        s.style.left = left+'%';
+        s.style.top = top+'%';
+        s.style.animationDuration = dur+'s';
+        s.style.animationDelay = delay+'s';
+        box.appendChild(s);
+      }
+    })();
+    // 彩带
+    function confettiBurst(){
+      const host = document.getElementById('confetti');
+      const count = 22;
+      host.innerHTML = '';
+      for(let i=0;i<count;i++){
+        const p = document.createElement('span');
+        const x = (Math.random()*100).toFixed(2) + 'vw';
+        p.style.setProperty('--x', x);
+        p.style.left = x;
+        p.style.top = '-20px';
+        // 颜色交替：红/金（不写死太多复杂）
+        if(i%3===0) p.style.background = 'rgba(248,214,109,.95)';
+        if(i%5===0) p.style.background = 'rgba(255,239,176,.95)';
+        host.appendChild(p);
+      }
+      setTimeout(()=>host.innerHTML='', 3200);
+    }
+    // 复制
+    function showHint(msg){
+      const h = document.getElementById('hint');
+      h.textContent = msg;
+      h.classList.add('show');
+      setTimeout(()=>h.classList.remove('show'), 900);
+    }
+    async function copyText(t){
+      try{
+        await navigator.clipboard.writeText(t);
+        showHint('已复制');
+        return true;
+      }catch(e){
+        return false;
+      }
+    }
+    document.getElementById('boom').addEventListener('click', confettiBurst);
+    const copybox = document.getElementById('copybox');
+    document.getElementById('copy').addEventListener('click', ()=>{ copybox.style.display='flex'; });
+    document.getElementById('close').addEventListener('click', ()=>{ copybox.style.display='none'; });
+    document.getElementById('copy2').addEventListener('click', async ()=>{
+      const t = document.getElementById('text').value;
+      const ok = await copyText(t);
+      if(!ok){
+        // 兼容性兜底：选中让用户手动复制
+        const ta = document.getElementById('text');
+        ta.focus(); ta.select();
+        showHint('已选中，手动复制');
+      }
+    });
+    // 首屏小彩蛋：轻微彩带
+    setTimeout(confettiBurst, 700);
+  </script>
+</body>
+</html>
